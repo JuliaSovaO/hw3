@@ -50,4 +50,10 @@ public class AthleteController {
         athleteRepository.deleteById(id);
         return "redirect:/athletes";
     }
+
+    @GetMapping("/report")
+    public String report(Model model) {
+        model.addAttribute("athletes", athleteRepository.findAll());
+        return "athlete/report";
+    }
 }

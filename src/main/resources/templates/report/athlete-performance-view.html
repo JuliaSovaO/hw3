@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Athlete Performance</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h3 { text-align: center; }
+        .info { text-align: center; margin-bottom: 15px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #000; padding: 6px; text-align: center; }
+        th { background-color: #ddd; }
+        .gold { background-color: #FFD700; }
+        .silver { background-color: #C0C0C0; }
+        .bronze { background-color: #CD7F32; }
+        .summary { margin-top: 20px; padding: 10px; background-color: #f5f5f5; }
+        .footer { margin-top: 20px; }
+    </style>
+</head>
+<body>
+<h1>ATHLETE PERFORMANCE REPORT</h1>
+<div class="info" th:if="${not #lists.isEmpty(results)}">
+    <h3 th:text="${athleteName}"></h3>
+    <p>Country: <span th:text="${results[0].countryName}"></span></p>
+</div>
+<div th:if="${#lists.isEmpty(results)}">
+    <p style="text-align:center">No competition history found for this athlete.</p>
+</div>
+
+<table th:if="${not #lists.isEmpty(results)}">
+    <thead>
+    <tr>
+        <th>Year</th>
+        <th>Event</th>
+        <th>Position</th>
+        <th>Score</th>
+        <th>Medal</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="r : ${results}"
+        th:classappend="${r.medal == 'Gold' ? 'gold' : (r.medal == 'Silver' ? 'silver' : (r.medal == 'Bronze' ? 'bronze' : ''))}">
+        <td th:text="${r.olympicYear}"></td>
+        <td th:text="${r.eventName}"></td>
+        <td th:text="${r.position}"></td>
+        <td th:text="${r.score}"></td>
+        <td th:text="${r.medal}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="summary" th:if="${not #lists.isEmpty(results)}">
+    <p>Total Competitions: <span th:text="${#lists.size(results)}"></span></p>
+</div>
+
+<div class="footer">
+    <a href="/reports/athlete-performance">← Select Another Athlete</a>
+</div>
+</body>
+</html>

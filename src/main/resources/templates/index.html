@@ -11,32 +11,29 @@
             border: 2px solid #ddd; border-radius: 10px; text-align: center;
         }
         .nav-card:hover { border-color: #4CAF50; background-color: #f9f9f9; }
-        .nav-card a { text-decoration: none; font-size: 18px; color: #333; }
-        .nav-card p { color: #666; font-size: 14px; }
+        .nav-card a, .report-card a { text-decoration: none; font-size: 18px; color: #333; }
+        .nav-card p, .report-card p { color: #666; font-size: 14px; }
+        .report-card {
+            display: inline-block; width: 250px; margin: 10px; padding: 15px;
+            border: 2px dashed #ccc; border-radius: 10px; text-align: center;
+        }
+        hr { margin: 30px 0; }
     </style>
 </head>
 <body>
 <h1>Olympic Sports Database System</h1>
 
-<div class="nav-card">
-    <a href="/athletes">
-        <h2>Athletes</h2>
-        <p>Manage athlete records</p>
-    </a>
-</div>
+<h2>Forms</h2>
+<div class="nav-card"><a href="/athletes"><h2>Athletes</h2><p>Manage athlete records</p></a></div>
+<div class="nav-card"><a href="/participations"><h2>Participations</h2><p>Register athletes for events</p></a></div>
+<div class="nav-card"><a href="/results"><h2>Results</h2><p>Record competition results</p></a></div>
 
-<div class="nav-card">
-    <a href="/participations">
-        <h2>Participations</h2>
-        <p>Register athletes for events</p>
-    </a>
-</div>
+<hr>
 
-<div class="nav-card">
-    <a href="/results">
-        <h2>Results</h2>
-        <p>Record competition results</p>
-    </a>
-</div>
+<h2>Reports</h2>
+<div class="report-card"><a href="/athletes/report"><h3>Athlete Roster</h3><p>All registered athletes</p></a></div>
+<div class="report-card"><a href="/reports/event-results"><h3>Event Results</h3><p>Results by event</p></a></div>
+<div class="report-card"><a href="/reports/medal-table"><h3>Medal Table</h3><p>Medals by country</p></a></div>
+<div class="report-card"><a href="/reports/athlete-performance"><h3>Athlete Performance</h3><p>Competition history by athlete</p></a></div>
 </body>
 </html>

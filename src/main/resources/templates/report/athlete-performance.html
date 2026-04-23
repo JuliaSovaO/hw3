@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Athlete Performance Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        select, button { padding: 8px; font-size: 14px; }
+    </style>
+</head>
+<body>
+<h1>Athlete Performance Report</h1>
+<form th:action="@{/reports/athlete-performance/view}" method="get">
+    <label>Select Athlete:</label>
+    <select name="athleteID">
+        <option th:each="a : ${athletes}"
+                th:value="${a.athleteID}"
+                th:text="${a.fullName}"></option>
+    </select>
+    <button type="submit">Generate Report</button>
+</form>
+<br>
+<a href="/">← Back to Home</a>
+</body>
+</html>

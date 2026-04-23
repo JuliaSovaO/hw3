@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Medal Table Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { text-align: center; }
+        table { border-collapse: collapse; width: 80%; margin: 20px auto; }
+        th, td { border: 1px solid #000; padding: 8px; text-align: center; }
+        th { background-color: #ddd; }
+        .rank-1 { background-color: #FFD700; }
+        .rank-2 { background-color: #C0C0C0; }
+        .rank-3 { background-color: #CD7F32; }
+        .footer { text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<h1>MEDAL TABLE BY COUNTRY</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>Rank</th>
+        <th>Country</th>
+        <th>Gold</th>
+        <th>Silver</th>
+        <th>Bronze</th>
+        <th>Total</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="m, iterStat : ${medals}"
+        th:classappend="${iterStat.index == 0 ? 'rank-1' : (iterStat.index == 1 ? 'rank-2' : (iterStat.index == 2 ? 'rank-3' : ''))}">
+        <td th:text="${iterStat.index + 1}"></td>
+        <td th:text="${m.countryName}"></td>
+        <td th:text="${m.goldCount}"></td>
+        <td th:text="${m.silverCount}"></td>
+        <td th:text="${m.bronzeCount}"></td>
+        <td th:text="${m.totalMedals}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="footer">
+    <a href="/">← Back to Home</a>
+</div>
+</body>
+</html>

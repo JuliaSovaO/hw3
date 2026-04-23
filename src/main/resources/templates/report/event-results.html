@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Results Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        select, button { padding: 8px; font-size: 14px; }
+    </style>
+</head>
+<body>
+<h1>Event Results Report</h1>
+<form th:action="@{/reports/event-results/view}" method="get">
+    <label>Select Event:</label>
+    <select name="eventCode">
+        <option th:each="e : ${events}"
+                th:value="${e.eventCode}"
+                th:text="${e.eventName}"></option>
+    </select>
+    <button type="submit">Generate Report</button>
+</form>
+<br>
+<a href="/">← Back to Home</a>
+</body>
+</html>

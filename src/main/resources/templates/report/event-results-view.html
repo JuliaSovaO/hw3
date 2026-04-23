@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h3 { text-align: center; }
+        .info { text-align: center; margin-bottom: 15px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #000; padding: 6px; text-align: center; }
+        th { background-color: #ddd; }
+        .gold { background-color: #FFD700; }
+        .silver { background-color: #C0C0C0; }
+        .bronze { background-color: #CD7F32; }
+        .footer { margin-top: 20px; }
+    </style>
+</head>
+<body>
+<h1>EVENT RESULTS REPORT</h1>
+<div class="info" th:if="${not #lists.isEmpty(results)}">
+    <h3 th:text="${results[0].eventName}"></h3>
+    <p>Olympic Year: <span th:text="${results[0].olympicYear}"></span></p>
+    <p>Venue: <span th:text="${results[0].venueName}"></span>,
+        <span th:text="${results[0].venueCity}"></span></p>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>Position</th>
+        <th>Athlete</th>
+        <th>Country</th>
+        <th>Score</th>
+        <th>Medal</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="r : ${results}"
+        th:classappend="${r.medal == 'Gold' ? 'gold' : (r.medal == 'Silver' ? 'silver' : (r.medal == 'Bronze' ? 'bronze' : ''))}">
+        <td th:text="${r.position}"></td>
+        <td th:text="${r.athleteFirstName + ' ' + r.athleteLastName}"></td>
+        <td th:text="${r.countryCode}"></td>
+        <td th:text="${r.score}"></td>
+        <td th:text="${r.medal}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="footer">
+    <a href="/reports/event-results">← Select Another Event</a>
+</div>
+</body>
+</html>
