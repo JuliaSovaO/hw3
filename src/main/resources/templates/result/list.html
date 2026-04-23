@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Results</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f39c12; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        .gold { background-color: #ffd700 !important; }
+        .silver { background-color: #c0c0c0 !important; }
+        .bronze { background-color: #cd7f32 !important; }
+        .btn { padding: 5px 10px; margin: 2px; text-decoration: none; border-radius: 3px; color: white; }
+        .btn-add { background-color: #4CAF50; }
+        .btn-edit { background-color: #2196F3; }
+        .btn-delete { background-color: #f44336; }
+    </style>
+</head>
+<body>
+<h1>Results</h1>
+<a th:href="@{/results/create}" class="btn btn-add">+ Add New Result</a>
+<br><br>
+<a th:href="@{/}">← Back to Home</a>
+<br><br>
+<table>
+    <tr>
+        <th>Result ID</th>
+        <th>Participation ID</th>
+        <th>Position</th>
+        <th>Score</th>
+        <th>Medal</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="r : ${results}"
+        th:classappend="${r.medal == 'Gold'} ? 'gold' : (${r.medal == 'Silver'} ? 'silver' : (${r.medal == 'Bronze'} ? 'bronze' : ''))">
+        <td th:text="${r.resultID}">1</td>
+        <td th:text="${r.participationID}">1</td>
+        <td th:text="${r.position}">1</td>
+        <td th:text="${r.score}">9.83</td>
+        <td th:text="${r.medal}">Gold</td>
+        <td>
+            <a th:href="@{/results/edit/{id}(id=${r.resultID})}" class="btn btn-edit">Edit</a>
+            <a th:href="@{/results/delete/{id}(id=${r.resultID})}"
+               class="btn btn-delete"
+               onclick="return confirm('Delete this result?')">Delete</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

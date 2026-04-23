@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Add Athlete</title>
+    <style>form{max-width:500px}label{display:block;margin-top:10px}input{width:100%;padding:8px;margin-top:5px}button{margin-top:15px;padding:10px 20px;background:#4CAF50;color:#fff;border:none;cursor:pointer}</style>
+</head>
+<body>
+<h1>Add New Athlete</h1>
+<form th:action="@{/athletes/create}" th:object="${athlete}" method="post">
+    <label>persID:</label><input type="number" th:field="*{persID}" required>
+    <label>First Name:</label><input type="text" th:field="*{firstName}" required>
+    <label>Last Name:</label><input type="text" th:field="*{lastName}" required>
+    <label>Date of Birth:</label><input type="date" th:field="*{dateOfBirth}" required>
+    <label>Height (cm):</label><input type="number" step="0.01" th:field="*{height}">
+    <label>Weight (kg):</label><input type="number" step="0.01" th:field="*{weight}">
+    <label>Country Code:</label><input type="text" th:field="*{countryCode}" required>
+    <button type="submit">Save</button>
+</form>
+<a th:href="@{/athletes}">← Back</a>
+</body>
+</html>

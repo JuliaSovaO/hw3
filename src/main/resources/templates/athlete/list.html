@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Athletes</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        .btn { padding: 5px 10px; margin: 2px; text-decoration: none; border-radius: 3px; color: white; }
+        .btn-add { background-color: #4CAF50; }
+        .btn-edit { background-color: #2196F3; }
+        .btn-delete { background-color: #f44336; }
+    </style>
+</head>
+<body>
+<h1>Athletes</h1>
+<a th:href="@{/athletes/create}" class="btn btn-add">+ Add New Athlete</a>
+<br><br>
+<a th:href="@{/}">← Back to Home</a>
+<br><br>
+<table>
+    <tr>
+        <th>ID</th><th>persID</th><th>First Name</th><th>Last Name</th><th>DOB</th><th>Height</th><th>Weight</th><th>Country</th><th>Actions</th>
+    </tr>
+    <tr th:each="a : ${athletes}">
+        <td th:text="${a.athleteID}">1</td>
+        <td th:text="${a.persID}">1</td>
+        <td th:text="${a.firstName}">John</td>
+        <td th:text="${a.lastName}">Doe</td>
+        <td th:text="${a.dateOfBirth}">2000-01-01</td>
+        <td th:text="${a.height}">180</td>
+        <td th:text="${a.weight}">75</td>
+        <td th:text="${a.countryCode}">USA</td>
+        <td>
+            <a th:href="@{/athletes/edit/{id}(id=${a.athleteID})}" class="btn btn-edit">Edit</a>
+            <a th:href="@{/athletes/delete/{id}(id=${a.athleteID})}" class="btn btn-delete" onclick="return confirm('Delete? CASCADE to Participation & Result!')">Delete</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

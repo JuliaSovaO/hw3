@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Result</title>
+    <style>
+        form { max-width: 500px; }
+        label { display: block; margin-top: 10px; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; }
+        button { margin-top: 15px; padding: 10px 20px; background-color: #2196F3; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+<h1>Edit Result #<span th:text="${result.resultID}">0</span></h1>
+<form th:action="@{/results/edit/{id}(id=${result.resultID})}" th:object="${result}" method="post">
+    <label>Participation ID:</label>
+    <input type="number" th:field="*{participationID}" required>
+
+    <label>Position:</label>
+    <input type="number" th:field="*{position}">
+
+    <label>Score:</label>
+    <input type="text" th:field="*{score}">
+
+    <label>Medal:</label>
+    <select th:field="*{medal}" required>
+        <option value="Gold">Gold</option>
+        <option value="Silver">Silver</option>
+        <option value="Bronze">Bronze</option>
+        <option value="None">None</option>
+        <option value="FourthPlace">Fourth Place</option>
+    </select>
+
+    <button type="submit">Update</button>
+</form>
+<a th:href="@{/results}">← Back</a>
+</body>
+</html>

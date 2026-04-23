@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Olympic Sports DBS</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h1 { color: #333; }
+        .nav-card {
+            display: inline-block; width: 250px; margin: 20px; padding: 20px;
+            border: 2px solid #ddd; border-radius: 10px; text-align: center;
+        }
+        .nav-card:hover { border-color: #4CAF50; background-color: #f9f9f9; }
+        .nav-card a { text-decoration: none; font-size: 18px; color: #333; }
+        .nav-card p { color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+<h1>Olympic Sports Database System</h1>
+
+<div class="nav-card">
+    <a href="/athletes">
+        <h2>Athletes</h2>
+        <p>Manage athlete records</p>
+    </a>
+</div>
+
+<div class="nav-card">
+    <a href="/participations">
+        <h2>Participations</h2>
+        <p>Register athletes for events</p>
+    </a>
+</div>
+
+<div class="nav-card">
+    <a href="/results">
+        <h2>Results</h2>
+        <p>Record competition results</p>
+    </a>
+</div>
+</body>
+</html>

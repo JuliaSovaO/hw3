@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Participation</title>
+    <style>
+        form { max-width: 500px; }
+        label { display: block; margin-top: 10px; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; }
+        button { margin-top: 15px; padding: 10px 20px; background-color: #2196F3; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+<h1>Edit Participation #<span th:text="${participation.participationID}">0</span></h1>
+<form th:action="@{/participations/edit/{id}(id=${participation.participationID})}" th:object="${participation}" method="post">
+    <label>Athlete ID:</label>
+    <input type="number" th:field="*{athleteID}" required>
+
+    <label>Event Code:</label>
+    <input type="text" th:field="*{eventCode}" required>
+
+    <label>Olympic Year:</label>
+    <input type="text" th:field="*{olympicYear}" required>
+
+    <label>Status:</label>
+    <input type="text" th:field="*{status}" required>
+
+    <button type="submit">Update</button>
+</form>
+<a th:href="@{/participations}">← Back</a>
+</body>
+</html>
